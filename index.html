@@ -1,0 +1,515 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Artificial Intelligence: The Complete Guide</title>
+<style>
+:root{--bg:#f7f8fc;--card:#fff;--text:#1a2033;--muted:#566079;--line:#e3e7f2;--a1:#5b5bf0;--a2:#12b5cb;--soft:#eef0ff;--good:#15803d;--bad:#b91c1c;--gbg:#e8f7ee;--bbg:#fdecec;
+box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#0e1220;--card:#171d30;--text:#eaeefc;--muted:#a0abcb;--line:#262e48;--a1:#8c8cff;--a2:#38d0e4;--soft:#1f2745;--good:#4ade80;--bad:#f87171;--gbg:#14281d;--bbg:#2d1a1d;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#0e1220;--card:#171d30;--text:#eaeefc;--muted:#a0abcb;--line:#262e48;--a1:#8c8cff;--a2:#38d0e4;--soft:#1f2745;--good:#4ade80;--bad:#f87171;--gbg:#14281d;--bbg:#2d1a1d;color-scheme:dark}
+html{scroll-behavior:smooth;scroll-padding-top:70px}
+*{box-sizing:border-box}
+body{margin:0;background:var(--bg);color:var(--text);font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.7}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);background:var(--card);z-index:20}
+nav{position:sticky;top:env(safe-area-inset-top,0px);z-index:10;background:var(--card);border-bottom:1px solid var(--line);display:flex;gap:4px;align-items:center;padding:10px 14px;overflow-x:auto}
+nav b{margin-right:auto;white-space:nowrap}
+nav a{color:var(--muted);text-decoration:none;padding:6px 10px;border-radius:8px;font-size:.88rem;white-space:nowrap}
+nav a:hover{background:var(--soft);color:var(--text)}
+header{text-align:center;padding:64px 20px 48px;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff}
+header h1{margin:0 0 12px;font-size:clamp(1.9rem,6vw,3.2rem);line-height:1.15}
+header p{margin:0 auto;max-width:640px;font-size:1.08rem;opacity:.95}
+section{max-width:900px;margin:0 auto;padding:52px 18px 4px}
+h2{font-size:1.75rem;margin:0 0 8px}
+h3{margin:0 0 6px}
+p{margin:0 0 12px}
+.lead{color:var(--muted)}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:14px;margin:16px 0}
+.card{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:18px}
+.card p,.card li{color:var(--muted);font-size:.95rem}
+.card p:last-child{margin:0}
+.note{background:var(--soft);border-left:4px solid var(--a1);border-radius:10px;padding:14px 16px;margin:16px 0}
+ul{padding-left:20px;margin:6px 0}
+li{margin-bottom:5px}
+.stage{background:var(--card);border:1px solid var(--line);border-radius:18px;padding:22px;margin:18px 0}
+.stage .tag{display:inline-block;background:var(--a1);color:#fff;font-size:.78rem;font-weight:700;padding:3px 12px;border-radius:20px;margin-bottom:8px}
+.pc{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:12px;margin-top:12px}
+.pc>div{border-radius:12px;padding:14px}
+.pc .g{background:var(--gbg)}.pc .g h4{color:var(--good)}
+.pc .b{background:var(--bbg)}.pc .b h4{color:var(--bad)}
+.pc h4{margin:0 0 4px}
+.pc li{color:var(--text);font-size:.93rem}
+.use{background:var(--soft);border-radius:12px;padding:14px;margin-top:12px}
+.use h4{margin:0 0 4px}.use li{font-size:.93rem}
+details{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 16px;margin:10px 0}
+summary{cursor:pointer;font-weight:700}
+details[open] summary{margin-bottom:8px}
+table{width:100%;border-collapse:collapse;font-size:.92rem}
+.scroll{overflow-x:auto}
+th,td{border-bottom:1px solid var(--line);padding:9px 10px;text-align:left;vertical-align:top}
+th{color:var(--a1)}
+.tl{border-left:3px solid var(--a1);margin:12px 0;padding:0 0 0 20px;list-style:none}
+.tl li{margin-bottom:14px;position:relative;font-size:.95rem}
+.tl li::before{content:"";position:absolute;left:-28px;top:9px;width:11px;height:11px;border-radius:50%;background:var(--a2)}
+.tl b{color:var(--a1)}
+.two{max-width:900px;margin:-28px auto 0;padding:0 18px;position:relative}
+.two .box{background:var(--card);border:2px solid var(--a1);border-radius:20px;padding:24px;box-shadow:0 10px 30px rgba(60,60,200,.15)}
+.two .quote{font-size:clamp(1.25rem,4vw,1.75rem);font-weight:800;text-align:center;line-height:1.35;margin:0 0 18px}
+.two .quote span{color:var(--a1)}
+.two .paths{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:14px}
+.two .paths>div{border-radius:14px;padding:16px}
+.two .drive{background:var(--gbg);border:1px solid var(--good)}
+.two .driven{background:var(--bbg);border:1px solid var(--bad)}
+.two h3{margin:0 0 6px}
+.two .drive h3{color:var(--good)}.two .driven h3{color:var(--bad)}
+.two li{font-size:.93rem;margin-bottom:4px}
+.two .cta{text-align:center;margin:16px 0 0;font-weight:700}
+.two .cta a{color:var(--a1)}
+header{background:linear-gradient(120deg,#4f46e5,#06b6d4,#8b5cf6,#4f46e5);background-size:300% 300%;animation:flow 14s ease infinite;position:relative;overflow:hidden;padding:56px 20px 70px}
+header::before,header::after{content:"";position:absolute;border-radius:50%;background:rgba(255,255,255,.12);pointer-events:none}
+header::before{width:280px;height:280px;top:-90px;left:-70px}
+header::after{width:220px;height:220px;bottom:-80px;right:-50px}
+header>*{position:relative;z-index:1}
+header h1{text-shadow:0 3px 14px rgba(0,0,0,.25)}
+@keyframes flow{0%{background-position:0% 50%}50%{background-position:100% 50%}100%{background-position:0% 50%}}
+section>h2{font-size:1.85rem}
+section>h2::after{content:"";display:block;width:64px;height:5px;border-radius:5px;background:linear-gradient(90deg,var(--a1),var(--a2));margin-top:8px}
+.card,.stage,details,.step{transition:transform .2s,box-shadow .2s}
+.card:hover,.stage:hover{transform:translateY(-3px);box-shadow:0 10px 26px rgba(80,80,200,.16)}
+.stage{border-top:5px solid var(--a1)}
+.note{background:linear-gradient(90deg,var(--soft),transparent)}
+details summary{color:var(--a1)}
+table tr:hover td{background:var(--soft)}
+.toc{max-width:900px;margin:36px auto 0;padding:0 18px}
+.toc h2{text-align:center;margin:0 0 4px}
+.toc .sub{text-align:center;color:var(--muted);margin:0 0 18px}
+.toc .links{display:grid;grid-template-columns:repeat(auto-fit,minmax(210px,1fr));gap:12px}
+.toc .links a{display:flex;gap:12px;align-items:center;text-decoration:none;color:var(--text);background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;transition:transform .2s,box-shadow .2s,border-color .2s}
+.toc .links a:hover{transform:translateY(-3px);border-color:var(--a1);box-shadow:0 8px 22px rgba(80,80,200,.18)}
+.toc .links i{font-style:normal;font-size:1.5rem;width:44px;height:44px;border-radius:12px;display:grid;place-items:center;background:linear-gradient(135deg,var(--soft),var(--card));flex:none}
+.toc .links b{display:block;font-size:.97rem;line-height:1.25}
+.toc .links small{color:var(--muted);font-size:.8rem}
+.toc .chips{display:flex;flex-wrap:wrap;gap:8px;justify-content:center;margin-top:16px}
+.toc .chips a{text-decoration:none;font-size:.85rem;font-weight:600;color:#fff;background:linear-gradient(90deg,var(--a1),var(--a2));padding:7px 14px;border-radius:20px}
+.reveal{opacity:0;transform:translateY(22px);transition:opacity .6s,transform .6s}
+.reveal.show{opacity:1;transform:none}
+#bar{position:fixed;top:env(safe-area-inset-top,0px);left:0;height:4px;width:0;background:linear-gradient(90deg,var(--a2),var(--a1));z-index:30}
+#top{position:fixed;right:16px;bottom:calc(16px + env(safe-area-inset-bottom,0px));width:46px;height:46px;border:0;border-radius:50%;background:linear-gradient(135deg,var(--a1),var(--a2));color:#fff;font-size:1.2rem;cursor:pointer;box-shadow:0 6px 18px rgba(0,0,0,.25);opacity:0;pointer-events:none;transition:opacity .3s;z-index:30}
+#top.on{opacity:1;pointer-events:auto}
+@media (prefers-reduced-motion:reduce){header{animation:none}.reveal{opacity:1;transform:none;transition:none}html{scroll-behavior:auto}}
+.hid{display:none!important}
+.crumb{display:inline-block;margin-bottom:14px;color:var(--a1);font-weight:600;text-decoration:none;font-size:.9rem}
+.pn{display:flex;justify-content:space-between;gap:10px;flex-wrap:wrap;margin:40px 0 12px}
+.pn a{flex:1 1 220px;text-decoration:none;font-weight:700;color:#fff;background:linear-gradient(90deg,var(--a1),var(--a2));padding:12px 18px;border-radius:12px;text-align:center}
+.pn a:first-child:not(:last-child){background:var(--card);color:var(--a1);border:1px solid var(--a1)}
+nav a.on{background:var(--soft);color:var(--a1);font-weight:700}
+nav b a{color:inherit;text-decoration:none}
+footer{text-align:center;color:var(--muted);padding:44px 20px;font-size:.9rem}
+</style>
+</head>
+<body>
+<nav><b><a href="#home">🧠 AI Guide</a></b><a href="#home">Home</a><a href="#mindset">Myths</a><a href="#define">Definition</a><a href="#views">Views</a><a href="#works">How it works</a><a href="#stages">Stages</a><a href="#facts">Facts</a><a href="#history">History</a><a href="#future">Future</a><a href="#cope">Coping</a><a href="#langs">Languages</a><a href="#skills">Skills</a><a href="#paths">Careers</a></nav>
+
+<header>
+  <div style="display:inline-block;background:rgba(255,255,255,.18);border:1px solid rgba(255,255,255,.45);border-radius:14px;padding:10px 18px;margin-bottom:20px;font-size:.9rem;font-weight:700;letter-spacing:.03em;line-height:1.5">THIS GUIDE IS PREPARED BY PROF. MUSILI MESHACK<br><span style="font-weight:400">Email: <a href="mailto:profmusili@chuka.ac.ke" style="color:#fff;text-decoration:underline">profmusili@chuka.ac.ke</a></span></div>
+  <h1>Artificial Intelligence: The Complete Guide</h1>
+  <p>What AI really is, how people see it, how it works, its three stages with their strengths and weaknesses, and where it may be heading.</p>
+</header>
+
+<div class="two"><div class="box">
+  <p class="quote">“Here we have two paths: <span>people driving AI</span> and <span>people being driven by AI</span>.”</p>
+  <div class="paths">
+    <div class="drive"><h3>🚀 People driving AI</h3><ul>
+      <li>Understand what AI can and cannot do</li>
+      <li>Set the goals and make the final decisions</li>
+      <li>Check and correct what AI produces</li>
+      <li>Keep learning and building skills</li>
+      <li>Use AI as a tool to multiply their own abilities</li></ul></div>
+    <div class="driven"><h3>🐑 People being driven by AI</h3><ul>
+      <li>See AI as the mightiest power ever built, something unstoppable that they cannot understand or influence</li>
+      <li>Accept AI answers without questioning them</li>
+      <li>Let algorithms decide what they see, buy, and believe</li>
+      <li>Depend on AI instead of developing their own skills</li>
+      <li>Are easily misled by fake content and scams</li>
+      <li>Are the first to be replaced when tasks are automated</li></ul></div>
+  </div>
+  <p class="cta">Which path will you choose? → <a href="#cope">See how to drive AI</a></p>
+</div></div>
+
+<div class="toc">
+  <h2>📑 Explore this guide</h2>
+  <p class="sub">Tap any title to open that page.</p>
+  <div class="links">
+    <a href="#mindset"><i>⚠️</i><span><b>Myths vs reality</b><small>Fear, hype, and evidence</small></span></a>
+    <a href="#define"><i>📖</i><span><b>What is AI?</b><small>Definition and basics</small></span></a>
+    <a href="#views"><i>👥</i><span><b>How people view AI</b><small>Scientists, public, business</small></span></a>
+    <a href="#works"><i>⚙️</i><span><b>How AI works</b><small>Data, models, learning</small></span></a>
+    <a href="#stages"><i>🪜</i><span><b>Stages of AI</b><small>Narrow, General, Super</small></span></a>
+    <a href="#facts"><i>📌</i><span><b>Key facts</b><small>Eight things to know</small></span></a>
+    <a href="#history"><i>🕰️</i><span><b>History</b><small>1943 to today</small></span></a>
+    <a href="#future"><i>🔮</i><span><b>Future of AI</b><small>Predictions and paths</small></span></a>
+    <a href="#cope"><i>🧭</i><span><b>Coping with AI</b><small>Drive it, don’t be driven</small></span></a>
+    <a href="#langs"><i>💻</i><span><b>Languages to learn</b><small>Python, SQL and more</small></span></a>
+    <a href="#skills"><i>🛠️</i><span><b>Skills to train</b><small>Roadmap and resources</small></span></a>
+    <a href="#paths"><i>🎯</i><span><b>Career paths</b><small>Find what suits you</small></span></a>
+  </div>
+  <div class="chips"><a href="#s1">Stage 1: Narrow AI</a><a href="#s2">Stage 2: General AI</a><a href="#s3">Stage 3: Super AI</a></div>
+</div>
+
+<section id="mindset">
+  <h2>The mindset of people being driven by AI</h2>
+  <p class="lead">People who are driven by AI often see it as a mighty force, the most powerful tool ever built, and a force that no one can control. Because they are not well informed about how it actually works, they tend to repeat big claims without checking them.</p>
+  <div class="scroll"><table>
+    <tr><th>What they often say</th><th>What the evidence shows</th></tr>
+    <tr><td>“AI is taking all the jobs.”</td><td>There is no evidence that AI is taking all jobs. Studies show AI automates <i>tasks</i> inside jobs. Some roles shrink, many change, and new ones appear (data, AI tools, support, oversight), as with earlier technologies such as computers and the internet. The real risk is falling behind if you do not adapt, and it is worth taking seriously for some workers.</td></tr>
+    <tr><td>“AI will destroy the whole world.”</td><td>Today’s AI is narrow software with no goals, desires, or independent will. There is no proof it can destroy the world. A small group of serious researchers does study long-term risks from future, much more advanced AI, and experts disagree about how likely that is. It is an open debate, not an established fact and not a prophecy.</td></tr>
+    <tr><td>“AI knows everything.”</td><td>AI predicts likely answers from its training data and can be confidently wrong.</td></tr>
+    <tr><td>“AI thinks and feels like us.”</td><td>Current AI has no feelings or awareness. It only processes patterns in data.</td></tr>
+    <tr><td>“There is nothing ordinary people can do.”</td><td>People decide how AI is built, regulated, and used, and anyone can learn to use it well.</td></tr>
+  </table></div>
+  <div class="grid">
+    <div class="card"><h3>😨 Why fear spreads</h3><p>Dramatic headlines, science-fiction films, rapid progress, and a lack of basic AI knowledge all make exaggerated claims believable.</p></div>
+    <div class="card"><h3>🧐 Real concerns do exist</h3><p>Bias, privacy, deepfakes, misinformation, and job disruption are real and documented. The answer is to understand them and respond, not to panic or to ignore them.</p></div>
+    <div class="card"><h3>📚 The cure is information</h3><p>The better you understand AI, the less it feels like a mysterious giant and the more it looks like a powerful tool that you can learn to direct.</p></div>
+  </div>
+  <div class="note"><b>Rule of thumb:</b> when someone makes a dramatic claim about AI, whether it is “AI will take everything” or “AI will fix everything”, ask for the evidence. Informed people question both the hype and the fear.</div>
+</section>
+<section id="define">
+  <h2>1. What is artificial intelligence?</h2>
+  <p class="lead">Artificial intelligence (AI) is the field of computer science that builds systems able to do tasks which normally require human intelligence: understanding language, recognizing images, learning from experience, solving problems, and making decisions.</p>
+  <p>At its core, <b>AI is software</b>: a set of computer programs, mathematics, and data running on ordinary hardware such as processors and graphics chips. It does not have a body, feelings, or life. What makes it different from traditional software is <i>how</i> it is built:</p>
+  <div class="grid">
+    <div class="card"><h3>Traditional program</h3><p>A programmer writes every rule: “if the temperature is above 30, turn on the fan.” It only does what it was explicitly told.</p></div>
+    <div class="card"><h3>AI program</h3><p>A programmer writes a learning method and supplies examples. The program works out the rules itself, including rules too complex for a human to write down, like recognizing a face or a spoken word.</p></div>
+  </div>
+  <div class="note"><b>The simple truth:</b> an AI system is a mathematical model, a huge collection of numbers (called parameters or weights), that has been adjusted by training on data so it can make useful predictions. It looks “intelligent” because those predictions are often very good.</div>
+  <p>The term was coined in 1955–56 by John McCarthy and colleagues for the Dartmouth workshop. People have argued about its meaning ever since, partly because “intelligence” itself has no single agreed definition. A well-known quirk, called the <b>AI effect</b>, is that once a technology becomes common (like spell-check or route planning), people stop calling it AI.</p>
+</section>
+
+<section id="views">
+  <h2>2. How people view AI differently</h2>
+  <p class="lead">Everyone agrees AI is made of programs, but people disagree about what that means.</p>
+  <details open><summary>The four classic academic definitions</summary>
+    <p>Textbooks (such as Russell and Norvig’s) group definitions along two lines: does AI think or act, and is it human-like or ideal?</p>
+    <div class="scroll"><table>
+      <tr><th></th><th>Human-like</th><th>Ideal (rational)</th></tr>
+      <tr><th>Thinking</th><td>Systems that think like humans (cognitive science, brain modelling)</td><td>Systems that reason logically</td></tr>
+      <tr><th>Acting</th><td>Systems that act so convincingly human that people cannot tell the difference (the Turing Test)</td><td>Systems that act to achieve the best expected outcome (the “rational agent” view, the most widely used today)</td></tr>
+    </table></div>
+  </details>
+  <details open><summary>Different groups, different views</summary>
+    <div class="grid">
+      <div class="card"><h3>🧑‍💻 Engineers</h3><p>“AI is statistics and optimization at scale.” Models are tools that map inputs to outputs, with no mystery and no mind.</p></div>
+      <div class="card"><h3>🔬 Scientists</h3><p>AI is a way to study intelligence itself. Some believe human-level intelligence can be recreated in machines; others think something essential is missing.</p></div>
+      <div class="card"><h3>🧠 Philosophers</h3><p>Is a machine that behaves intelligently truly understanding, or only simulating? Debates such as the Chinese Room argument and the question of machine consciousness are still open.</p></div>
+      <div class="card"><h3>💼 Business</h3><p>AI is a productivity and competitive tool, but the label is sometimes used for marketing even when a product contains simple rules.</p></div>
+      <div class="card"><h3>👥 The public</h3><p>Views range from excitement about a helpful assistant to fear of job loss, misinformation, or “robots taking over,” often shaped by movies.</p></div>
+      <div class="card"><h3>⚖️ Governments</h3><p>AI is a strategic technology that needs rules on safety, privacy, fairness, and accountability.</p></div>
+    </div>
+  </details>
+  <div class="note">Both of these are true at once: AI is “just programs and math,” and those programs can still do things that look remarkably intelligent and have a large real-world impact.</div>
+</section>
+
+<section id="works">
+  <h2>3. How AI works</h2>
+  <details open><summary>The basic recipe: data → model → training → prediction</summary>
+    <ul>
+      <li><b>Data:</b> examples such as images, text, sounds, or numbers. Quality and variety matter more than anything.</li>
+      <li><b>Model:</b> a mathematical structure with many adjustable numbers. A neural network is made of layers of simple units loosely inspired by brain cells.</li>
+      <li><b>Training:</b> the model makes a guess, a “loss” score measures how wrong it was, and an algorithm (gradient descent) nudges the numbers to be less wrong. This repeats millions or billions of times.</li>
+      <li><b>Inference:</b> the trained model is given new input and produces an output, such as a label, a forecast, or a sentence.</li>
+    </ul>
+  </details>
+  <details><summary>Three ways machines learn</summary>
+    <ul>
+      <li><b>Supervised learning:</b> learns from labelled examples (photo → “cat”). Used for spam filters, medical image analysis, and price prediction.</li>
+      <li><b>Unsupervised / self-supervised learning:</b> finds structure in unlabelled data, such as grouping customers or predicting the next word in text. Modern language models learn this way.</li>
+      <li><b>Reinforcement learning:</b> learns by trial and error with rewards and penalties. Used in game-playing systems and robotics.</li>
+    </ul>
+  </details>
+  <details><summary>Key branches of AI</summary>
+    <ul>
+      <li><b>Machine learning:</b> learning patterns from data.</li>
+      <li><b>Deep learning:</b> machine learning with many-layered neural networks; behind most recent breakthroughs.</li>
+      <li><b>Natural language processing:</b> understanding and generating human language.</li>
+      <li><b>Computer vision:</b> interpreting images and video.</li>
+      <li><b>Robotics:</b> AI controlling machines in the physical world.</li>
+      <li><b>Generative AI:</b> creating new text, images, audio, video, or code.</li>
+    </ul>
+  </details>
+  <details><summary>What AI is not</summary>
+    <p>Current AI does not “know” things the way humans do, has no feelings or personal goals, and can be confidently wrong. It depends on its training data, so it can copy that data’s gaps and biases.</p>
+  </details>
+</section>
+
+<section id="stages">
+  <h2>4. The stages of AI</h2>
+  <p class="lead">AI is usually described in three stages based on capability. Only the first exists today.</p>
+
+  <div class="stage">
+    <span class="tag" id="s1">STAGE 1 · EXISTS TODAY</span>
+    <h3>Artificial Narrow Intelligence (ANI), “weak AI”</h3>
+    <p>Systems built to do one specific task or a narrow set of tasks, often extremely well. They cannot transfer their skill to unrelated areas without being retrained. <b>Every AI in use today is narrow AI</b>, including chess engines, voice assistants, recommendation systems, and even today’s powerful chatbots and image generators, which are broad within language or images but are still not general human-level intelligence.</p>
+    <p><b>Sub-types by how they work:</b> <i>reactive machines</i> respond only to the present input (early chess programs); <i>limited-memory AI</i> uses recent past data to decide (self-driving features, most modern systems).</p>
+    <div class="use"><h4>Common uses</h4><ul>
+      <li>Search engines, translation, and voice assistants</li>
+      <li>Medical imaging support and drug discovery</li>
+      <li>Fraud detection, credit scoring, and mobile-money security</li>
+      <li>Recommendations on video and shopping platforms</li>
+      <li>Crop and weather forecasting, factory quality control, spam filtering</li>
+      <li>Writing, coding, and tutoring assistants</li>
+    </ul></div>
+    <div class="pc">
+      <div class="g"><h4>✅ Advantages</h4><ul>
+        <li>Fast, tireless, and consistent at its task</li>
+        <li>Often exceeds human accuracy on narrow tasks</li>
+        <li>Handles huge volumes of data no person could read</li>
+        <li>Available now, affordable, and proven</li>
+        <li>Frees people from repetitive work</li></ul></div>
+      <div class="b"><h4>⚠️ Disadvantages</h4><ul>
+        <li>Cannot reason or adapt outside what it was trained for</li>
+        <li>Can be biased or wrong, sometimes with high confidence</li>
+        <li>Needs large amounts of data, energy, and computing power</li>
+        <li>Can be misused (deepfakes, scams, surveillance)</li>
+        <li>Can displace some jobs and raises privacy concerns</li></ul></div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <span class="tag" id="s2">STAGE 2 · NOT YET ACHIEVED</span>
+    <h3>Artificial General Intelligence (AGI), “strong AI”</h3>
+    <p>A hypothetical system that can learn and perform <b>any intellectual task a human can</b>, transferring knowledge between fields, reasoning about new situations, and learning new skills without being rebuilt. It would not need a separate program for each job.</p>
+    <p><b>Sub-types by ability:</b> <i>theory-of-mind AI</i>, able to understand that people have beliefs, emotions, and intentions, is considered a step towards AGI and remains an active research goal. There is no agreed test for AGI, and researchers disagree on how close we are, how it would be achieved, and even whether current approaches can reach it.</p>
+    <div class="use"><h4>Possible uses</h4><ul>
+      <li>An all-round research partner that helps solve major scientific problems</li>
+      <li>Personal tutors and doctors available to everyone</li>
+      <li>Flexible robots that can learn new jobs</li>
+      <li>Managing complex systems such as energy grids and supply chains</li>
+    </ul></div>
+    <div class="pc">
+      <div class="g"><h4>✅ Potential advantages</h4><ul>
+        <li>Could speed up science, medicine, and engineering</li>
+        <li>Could greatly increase productivity and access to expert help</li>
+        <li>Could tackle problems such as disease and climate modelling</li>
+        <li>One system able to adapt to many fields</li></ul></div>
+      <div class="b"><h4>⚠️ Potential disadvantages</h4><ul>
+        <li>Large-scale job disruption and economic inequality</li>
+        <li>Hard to control, test, and verify for safety</li>
+        <li>Power concentrated in a few companies or countries</li>
+        <li>Serious ethical questions, such as rights and accountability</li>
+        <li>Risk of misuse, including in weapons and cyber attacks</li></ul></div>
+    </div>
+  </div>
+
+  <div class="stage">
+    <span class="tag" id="s3">STAGE 3 · THEORETICAL</span>
+    <h3>Artificial Super Intelligence (ASI)</h3>
+    <p>A hypothetical AI that surpasses the best human minds in nearly every area, including creativity, social skill, and scientific reasoning. Some thinkers argue an AGI could improve its own design and quickly become superintelligent (an “intelligence explosion”); others doubt this is possible. Related to this is the idea of the <i>self-aware AI</i>, a machine with consciousness, which is purely speculative: nobody knows if consciousness can exist in a machine.</p>
+    <div class="use"><h4>Speculated uses</h4><ul>
+      <li>Solving problems currently beyond human reach, such as curing complex diseases</li>
+      <li>Designing new materials, energy sources, and technologies</li>
+      <li>Planning and optimizing whole economies or ecosystems</li>
+    </ul></div>
+    <div class="pc">
+      <div class="g"><h4>✅ Speculated advantages</h4><ul>
+        <li>Possibly solving humanity’s hardest problems</li>
+        <li>Enormous gains in knowledge and living standards</li>
+        <li>Abundance of goods and services</li></ul></div>
+      <div class="b"><h4>⚠️ Speculated disadvantages</h4><ul>
+        <li>The “alignment problem”: ensuring its goals match human values</li>
+        <li>Potential loss of human control over decisions</li>
+        <li>Extreme concentration of power</li>
+        <li>Some researchers rank it as a possible existential risk, though others consider this far-fetched</li></ul></div>
+    </div>
+  </div>
+  <div class="note">Stages 2 and 3 are theories, not products. Serious experts disagree widely on whether and when they could happen, so treat any confident date with caution.</div>
+</section>
+<section id="facts">
+  <h2>5. Key facts about AI</h2>
+  <div class="grid">
+    <div class="card"><h3>It is software</h3><p>AI runs on normal computers, usually in large data centres with specialized chips.</p></div>
+    <div class="card"><h3>Data is its fuel</h3><p>Better and more varied data generally means a better model.</p></div>
+    <div class="card"><h3>It finds patterns, not “truth”</h3><p>It predicts what is likely, which is why it can produce confident but false answers (“hallucinations”).</p></div>
+    <div class="card"><h3>It can be biased</h3><p>It learns from human-made data, including human prejudice and missing groups.</p></div>
+    <div class="card"><h3>It uses a lot of energy</h3><p>Training large models and running data centres consume significant electricity and water.</p></div>
+    <div class="card"><h3>It is a tool for people</h3><p>Humans choose the goals, the data, and how it is used, so responsibility stays with people.</p></div>
+    <div class="card"><h3>It is already everywhere</h3><p>Phones, banking, maps, email filters, and social media all use AI quietly.</p></div>
+    <div class="card"><h3>Humans are still needed</h3><p>Checking facts, judgment, empathy, and ethics remain human strengths.</p></div>
+  </div>
+</section>
+
+<section id="history">
+  <h2>6. A brief history</h2>
+  <ul class="tl">
+    <li><b>1943</b> McCulloch and Pitts propose a mathematical model of the artificial neuron.</li>
+    <li><b>1950</b> Alan Turing publishes “Computing Machinery and Intelligence” and the Turing Test.</li>
+    <li><b>1956</b> The Dartmouth workshop names the field “artificial intelligence”.</li>
+    <li><b>1970s and late 1980s</b> “AI winters”: hype fades, funding drops, progress slows.</li>
+    <li><b>1997</b> IBM’s Deep Blue defeats chess champion Garry Kasparov.</li>
+    <li><b>2012</b> Deep learning (AlexNet) wins the ImageNet contest by a large margin and starts the modern boom.</li>
+    <li><b>2016</b> DeepMind’s AlphaGo defeats Go champion Lee Sedol.</li>
+    <li><b>2017</b> The Transformer architecture is introduced, the basis of today’s language models.</li>
+    <li><b>2022 onwards</b> Chatbots and image generators reach hundreds of millions of people, and governments start writing AI laws.</li>
+  </ul>
+</section>
+
+<section id="future">
+  <h2>7. The future of AI: predictions</h2>
+  <p class="lead">Nobody can predict this precisely. The points below reflect widely discussed expectations, not certainties.</p>
+  <details open><summary>Near term (next few years)</summary>
+    <ul>
+      <li><b>AI assistants and “agents”</b> that can carry out multi-step tasks (booking, research, coding) with human oversight.</li>
+      <li><b>Wide workplace adoption:</b> AI becomes a normal tool in offices, schools, farms, and clinics.</li>
+      <li><b>Better, cheaper, smaller models</b> running on phones and local devices, including in low-bandwidth regions.</li>
+      <li><b>More regulation:</b> rules on transparency, safety testing, copyright, and privacy.</li>
+      <li><b>Growing concern over deepfakes and misinformation</b>, with tools to detect and label AI content.</li>
+    </ul>
+  </details>
+  <details open><summary>Medium term (about 5 to 15 years)</summary>
+    <ul>
+      <li><b>Healthcare:</b> earlier diagnosis, personalized treatment, and faster drug discovery.</li>
+      <li><b>Science:</b> AI helping with new materials, climate and weather models, and biology.</li>
+      <li><b>Work:</b> many jobs change, some shrink, and new ones appear, with a strong need for reskilling.</li>
+      <li><b>Education:</b> personal tutors for every learner.</li>
+      <li><b>Robotics:</b> more capable robots in logistics, farming, and homes.</li>
+      <li><b>Energy:</b> pressure to make AI more efficient and powered by clean energy.</li>
+    </ul>
+  </details>
+  <details open><summary>Long term (uncertain)</summary>
+    <ul>
+      <li>Some researchers expect AGI within decades; others think it is much further away or needs new ideas beyond today’s methods.</li>
+      <li>If it arrives, the key challenges will be <b>safety, alignment, fair sharing of benefits,</b> and international cooperation.</li>
+      <li>Whether machines could ever be conscious remains an open question.</li>
+    </ul>
+  </details>
+  <details><summary>Three possible paths</summary>
+    <div class="grid">
+      <div class="card"><h3>🌅 Optimistic</h3><p>AI boosts health, education, and prosperity worldwide, and people share the gains.</p></div>
+      <div class="card"><h3>⚖️ Balanced</h3><p>Big benefits and real harms side by side, managed through laws, standards, and public debate.</p></div>
+      <div class="card"><h3>🌩️ Cautious</h3><p>Poorly governed AI increases inequality, misinformation, and risk.</p></div>
+    </div>
+    <p>Which path we follow depends largely on human choices: research priorities, regulation, education, and how responsibly AI is built and used.</p>
+  </details>
+  <div class="note"><b>How to prepare:</b> learn the basics (like you are doing now), build skills that work alongside AI, verify what AI tells you, and take part in discussions about how it should be used.</div>
+</section>
+
+<section id="cope">
+  <h2>8. How people should cope with AI</h2>
+  <p class="lead">AI will change how we work and learn, but people who understand it and use it wisely are the ones best placed to benefit.</p>
+  <div class="grid">
+    <div class="card"><h3>1. Stay curious, not afraid</h3><p>Try AI tools regularly so you know what they can and cannot do. Understanding removes most of the fear.</p></div>
+    <div class="card"><h3>2. Treat AI as an assistant</h3><p>Let it draft, explain, summarize, and brainstorm, while you keep the decisions and take responsibility for the result.</p></div>
+    <div class="card"><h3>3. Always verify</h3><p>Check important facts, numbers, medical, legal, and financial information against reliable sources. AI can be confidently wrong.</p></div>
+    <div class="card"><h3>4. Protect your privacy</h3><p>Do not paste passwords, ID numbers, bank details, or private documents into AI tools you do not trust.</p></div>
+    <div class="card"><h3>5. Keep learning</h3><p>Plan to update your skills every year. Adaptability matters more than any single tool.</p></div>
+    <div class="card"><h3>6. Stay human</h3><p>Do not let AI replace your own thinking, writing, and relationships. Keep practising the skills you want to keep.</p></div>
+    <div class="card"><h3>7. Watch for scams and fakes</h3><p>Fake voices, images, and videos are common. Confirm unusual requests through another channel before acting.</p></div>
+    <div class="card"><h3>8. Take part</h3><p>Talk about how AI should be used in your school, workplace, and community. Good rules need many voices.</p></div>
+  </div>
+  <div class="note"><b>For students and workers:</b> the goal is not to compete with AI at speed, but to combine your judgment, creativity, and knowledge of your field with AI’s speed. People who use AI well tend to do better than those who ignore it.</div>
+</section>
+
+<section id="langs">
+  <h2>9. Computer languages to learn for AI</h2>
+  <p class="lead">You do not need many. One strong language plus SQL is enough to start.</p>
+  <div class="scroll"><table>
+    <tr><th>Language</th><th>Why it matters for AI</th><th>Best for</th></tr>
+    <tr><td><b>Python</b> ⭐</td><td>The main language of AI. Easy to read, with libraries such as NumPy, pandas, scikit-learn, PyTorch, and TensorFlow.</td><td>Beginners, machine learning, data science, research</td></tr>
+    <tr><td><b>SQL</b> ⭐</td><td>Used to read and organize data, and every AI project needs data.</td><td>Data analysts, data engineers, everyone</td></tr>
+    <tr><td><b>JavaScript / TypeScript</b></td><td>Builds websites and apps that use AI, and runs in the browser.</td><td>Web developers, AI-powered apps</td></tr>
+    <tr><td><b>R</b></td><td>Strong for statistics and charts.</td><td>Statisticians, researchers, health and social science</td></tr>
+    <tr><td><b>C++ and Rust</b></td><td>Fast, low-level languages that power AI engines and hardware.</td><td>Advanced engineers, performance work, robotics</td></tr>
+    <tr><td><b>Java / Kotlin / Swift</b></td><td>Used for mobile apps and large business systems that include AI.</td><td>Android and iOS developers, enterprise software</td></tr>
+    <tr><td><b>Julia</b></td><td>Fast scientific computing with a friendly syntax.</td><td>Scientific and numerical research</td></tr>
+  </table></div>
+  <div class="note"><b>Recommended starting path:</b> Python → SQL → basic Git and the command line → then choose a direction (machine learning, web apps, or data analysis). Languages are tools: the ideas (logic, data, problem solving) matter most.</div>
+</section>
+
+<section id="skills">
+  <h2>10. Skills to train</h2>
+  <div class="grid">
+    <div class="card"><h3>🧮 Technical foundations</h3><ul>
+      <li>Programming (Python first)</li><li>Basic maths: algebra, probability, statistics</li><li>Linear algebra and calculus for deeper ML</li><li>Data handling, cleaning, and visualization</li><li>Machine learning and deep learning basics</li><li>Cloud basics, Git, and APIs</li></ul></div>
+    <div class="card"><h3>🛠️ AI-era working skills</h3><ul>
+      <li>Writing clear prompts and instructions</li><li>Checking and editing AI output</li><li>Automating routine tasks</li><li>Data literacy: reading charts and spotting bad data</li><li>Using AI tools in your own field</li></ul></div>
+    <div class="card"><h3>❤️ Human skills AI struggles with</h3><ul>
+      <li>Critical thinking and judgment</li><li>Creativity and original ideas</li><li>Communication and teamwork</li><li>Empathy, leadership, and negotiation</li><li>Ethics and responsibility</li><li>Hands-on, physical, and community work</li></ul></div>
+    <div class="card"><h3>🌱 Learning-to-learn skills</h3><ul>
+      <li>Adaptability and curiosity</li><li>Self-study and project building</li><li>Problem solving</li><li>Managing time and focus</li></ul></div>
+  </div>
+  <details open><summary>A simple learning roadmap</summary>
+    <ul>
+      <li><b>Months 1–2:</b> learn Python basics and simple maths (many free courses exist, such as Harvard’s CS50, freeCodeCamp, Khan Academy, and Kaggle Learn).</li>
+      <li><b>Months 3–4:</b> learn SQL and data analysis with pandas, and make charts.</li>
+      <li><b>Months 5–8:</b> study machine learning (for example Andrew Ng’s courses or fast.ai) and build small projects.</li>
+      <li><b>Months 9–12:</b> build a portfolio: 2–3 real projects, share them on GitHub, join Kaggle competitions, and keep learning.</li>
+    </ul>
+    <p>Practise by building: a crop-price predictor, a spam detector, a simple chatbot, or a school-results dashboard teaches more than reading alone.</p>
+  </details>
+</section>
+
+<section id="paths">
+  <h2>11. Which path suits you best?</h2>
+  <p class="lead">You do not have to become a programmer to work with AI. Pick the path that fits your strengths.</p>
+  <div class="scroll"><table>
+    <tr><th>If you enjoy…</th><th>Possible roles</th><th>Main skills</th></tr>
+    <tr><td>Maths and building systems</td><td>Machine learning engineer, AI researcher</td><td>Python, maths, PyTorch/TensorFlow</td></tr>
+    <tr><td>Numbers and finding insights</td><td>Data analyst, data scientist</td><td>SQL, Python or R, statistics, charts</td></tr>
+    <tr><td>Building apps and websites</td><td>Software developer, AI app developer</td><td>JavaScript, Python, APIs</td></tr>
+    <tr><td>Machines and electronics</td><td>Robotics or IoT engineer</td><td>C++, Python, electronics</td></tr>
+    <tr><td>Managing and organizing</td><td>AI product manager, project lead</td><td>Communication, data literacy, planning</td></tr>
+    <tr><td>Writing, design, and media</td><td>Content creator, designer using AI tools</td><td>Creativity, prompting, editing</td></tr>
+    <tr><td>Law, ethics, and policy</td><td>AI ethics, policy, or compliance specialist</td><td>Research, reasoning, regulation knowledge</td></tr>
+    <tr><td>Health, farming, education, or business</td><td>Domain expert using AI (digital health, precision agriculture, EdTech)</td><td>Deep knowledge of your field plus AI tools</td></tr>
+  </table></div>
+  <div class="note"><b>Best alignment with AI:</b> combine <i>one strong skill in your field</i> with <i>AI literacy</i>. A farmer, nurse, teacher, or accountant who knows how to use AI well is often more valuable than a programmer who knows nothing about the field.</div>
+</section>
+
+<footer>AI is changing fast, so keep learning and double-check important facts. 🚀</footer>
+<script>
+(function(){
+  var bar=document.createElement('div');bar.id='bar';document.body.appendChild(bar);
+  var top=document.createElement('button');top.id='top';top.setAttribute('aria-label','Back to top');top.textContent='↑';
+  top.onclick=function(){window.scrollTo({top:0,behavior:'smooth'})};document.body.appendChild(top);
+  function onScroll(){
+    var h=document.documentElement.scrollHeight-window.innerHeight,y=window.scrollY||0;
+    bar.style.width=(h>0?y/h*100:0)+'%';top.classList.toggle('on',y>500);
+  }
+  window.addEventListener('scroll',onScroll,{passive:true});onScroll();
+  if('IntersectionObserver' in window){
+    var io=new IntersectionObserver(function(es){es.forEach(function(e){if(e.isIntersecting){e.target.classList.add('show');io.unobserve(e.target)}})},{threshold:.08});
+    document.querySelectorAll('.card,.stage,details,.note,.step,.scroll,.tl li,.toc .links a').forEach(function(el){el.classList.add('reveal');io.observe(el)});
+  }
+})();
+</script>
+<script>
+(function(){
+  var secs=Array.prototype.slice.call(document.querySelectorAll('body>section'));
+  var home=[document.querySelector('header'),document.querySelector('.two'),document.querySelector('.toc')];
+  function t(s){return s.querySelector('h2').textContent.replace(/^\d+\.\s*/,'')}
+  secs.forEach(function(s,i){
+    var prev=i>0?secs[i-1]:null,next=i<secs.length-1?secs[i+1]:null;
+    var pn=document.createElement('div');pn.className='pn';
+    pn.innerHTML=(prev?'<a href="#'+prev.id+'">\u2190 '+t(prev)+'</a>':'<a href="#home">\u2190 Home</a>')+(next?'<a href="#'+next.id+'">'+t(next)+' \u2192</a>':'<a href="#home">Home \u2192</a>');
+    s.appendChild(pn);
+    var c=document.createElement('a');c.href='#home';c.className='crumb';c.textContent='\u2190 Home  /  Page '+(i+1)+' of '+secs.length;
+    s.insertBefore(c,s.firstChild);
+  });
+  function route(){
+    var h=location.hash.slice(1),target=h,anchor=null;
+    if(/^s[123]$/.test(h)){anchor=document.getElementById(h);target='stages'}
+    var page=secs.filter(function(s){return s.id===target})[0];
+    secs.forEach(function(s){s.classList.toggle('hid',s!==page)});
+    home.forEach(function(e){if(e)e.classList.toggle('hid',!!page)});
+    Array.prototype.forEach.call(document.querySelectorAll('nav a'),function(a){
+      var on=a.getAttribute('href')==='#'+(page?target:'home');a.classList.toggle('on',on&&a.parentNode.tagName!=='B');
+    });
+    if(anchor)anchor.scrollIntoView();else window.scrollTo(0,0);
+    document.title=page?t(page)+' | AI Guide':'Artificial Intelligence: The Complete Guide';
+  }
+  window.addEventListener('hashchange',route);route();
+})();
+</script>
+</body>
+</html>
